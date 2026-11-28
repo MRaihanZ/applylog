@@ -102,11 +102,11 @@ const options: ChartOptions<"line"> = {
 
 interface Props {
 	dataProps: {
-		Applied: number[];
-		InProgress: number[];
-		Interview: number[];
-		Accepted: number[];
-		Rejected: number[];
+		applied: number[];
+		inProgress: number[];
+		interview: number[];
+		accepted: number[];
+		rejected: number[];
 	};
 }
 
@@ -118,10 +118,10 @@ export default function DashboardLineChart({ dataProps }: Props) {
 		timeframe === 12
 			? labels
 			: timeframe === 0
-				? labels.slice(0, dataProps.Applied.length)
+				? labels.slice(0, dataProps.applied.length)
 				: labels.slice(
-						dataProps.Applied.length - timeframe,
-						dataProps.Applied.length,
+						dataProps.applied.length - timeframe,
+						dataProps.applied.length,
 					);
 	const handleTimeFrameOption = (e: React.ChangeEvent<HTMLSelectElement>) => {
 		setTimeframe(Number(e.target.value));
@@ -133,7 +133,7 @@ export default function DashboardLineChart({ dataProps }: Props) {
 		datasets: [
 			{
 				label: "Applied",
-				data: dataProps.Applied,
+				data: dataProps.applied,
 				borderColor: "#fbae3c",
 				backgroundColor: "rgba(251, 174, 60, 0.15)",
 				borderWidth: 3,
@@ -147,7 +147,7 @@ export default function DashboardLineChart({ dataProps }: Props) {
 			},
 			{
 				label: "In Progress",
-				data: dataProps.InProgress,
+				data: dataProps.inProgress,
 				borderColor: "#42a5f5",
 				backgroundColor: "rgba(66, 165, 245, 0.15)",
 				borderWidth: 3,
@@ -162,7 +162,7 @@ export default function DashboardLineChart({ dataProps }: Props) {
 			},
 			{
 				label: "Interview",
-				data: dataProps.Interview,
+				data: dataProps.interview,
 				borderColor: "#35b779",
 				backgroundColor: "rgba(53, 183, 121, 0.15)",
 				borderWidth: 3,
@@ -177,7 +177,7 @@ export default function DashboardLineChart({ dataProps }: Props) {
 			},
 			{
 				label: "Accepted",
-				data: dataProps.Accepted,
+				data: dataProps.accepted,
 				borderColor: "#bae721",
 				backgroundColor: "rgba(186, 231, 33, 0.15)",
 				borderWidth: 3,
@@ -191,7 +191,7 @@ export default function DashboardLineChart({ dataProps }: Props) {
 			},
 			{
 				label: "Rejected",
-				data: dataProps.Rejected,
+				data: dataProps.rejected,
 				borderColor: "#ef5350",
 				backgroundColor: "rgba(239, 83, 80, 0.15)",
 				borderWidth: 3,

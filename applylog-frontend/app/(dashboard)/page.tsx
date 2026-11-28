@@ -26,18 +26,18 @@ const generateRandomData = (length: number, min: number, max: number) =>
 
 export default function DashboardPage() {
 	const lineChartData = {
-		Applied: generateRandomData(10, 5, 50),
-		InProgress: generateRandomData(10, 5, 50),
-		Interview: generateRandomData(10, 5, 50),
-		Accepted: generateRandomData(10, 5, 50),
-		Rejected: generateRandomData(10, 5, 50),
+		applied: generateRandomData(10, 5, 50),
+		inProgress: generateRandomData(10, 5, 50),
+		interview: generateRandomData(10, 5, 50),
+		accepted: generateRandomData(10, 5, 50),
+		rejected: generateRandomData(10, 5, 50),
 	};
 	const doughnutChartData: number[] = [
-		lineChartData.Applied[0],
-		lineChartData.InProgress[0],
-		lineChartData.Interview[0],
-		lineChartData.Accepted[0],
-		lineChartData.Rejected[0],
+		lineChartData.applied[0],
+		lineChartData.inProgress[0],
+		lineChartData.interview[0],
+		lineChartData.accepted[0],
+		lineChartData.rejected[0],
 	];
 	return (
 		<>
@@ -46,7 +46,7 @@ export default function DashboardPage() {
 				<Suspense fallback={<LoadingDashboardSmallCard />}>
 					<DashboardSmallCard
 						type={0}
-						totalNumber={lineChartData.Applied[0]}
+						totalNumber={lineChartData.applied[0]}
 						totalPercentage={12}
 						stateIndicator="up"
 					/>
@@ -54,7 +54,7 @@ export default function DashboardPage() {
 				<Suspense fallback={<LoadingDashboardSmallCard />}>
 					<DashboardSmallCard
 						type={1}
-						totalNumber={lineChartData.InProgress[0]}
+						totalNumber={lineChartData.inProgress[0]}
 						totalPercentage={27}
 						stateIndicator="up"
 					/>
@@ -62,7 +62,7 @@ export default function DashboardPage() {
 				<Suspense fallback={<LoadingDashboardSmallCard />}>
 					<DashboardSmallCard
 						type={2}
-						totalNumber={lineChartData.Interview[0]}
+						totalNumber={lineChartData.interview[0]}
 						totalPercentage={25}
 						stateIndicator="up"
 					/>
@@ -70,7 +70,7 @@ export default function DashboardPage() {
 				<Suspense fallback={<LoadingDashboardSmallCard />}>
 					<DashboardSmallCard
 						type={3}
-						totalNumber={lineChartData.Accepted[0]}
+						totalNumber={lineChartData.accepted[0]}
 						totalPercentage={0}
 						stateIndicator="equal"
 					/>
@@ -78,7 +78,7 @@ export default function DashboardPage() {
 				<Suspense fallback={<LoadingDashboardSmallCard />}>
 					<DashboardSmallCard
 						type={4}
-						totalNumber={lineChartData.Rejected[0]}
+						totalNumber={lineChartData.rejected[0]}
 						totalPercentage={17}
 						stateIndicator="down"
 					/>
