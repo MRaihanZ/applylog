@@ -44,7 +44,6 @@ export default function DashboardPage() {
 			<HeaderDashboard
 				title="Dashboard"
 				description="Track your job applications and recruitment progress in one place."
-				searchType="any"
 				newButtonType="application"
 			/>
 			<div className="flex gap-5 mb-5">

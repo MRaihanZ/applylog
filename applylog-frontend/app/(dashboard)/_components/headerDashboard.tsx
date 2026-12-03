@@ -9,14 +9,12 @@ import SearchFilter from "./searchFilter";
 interface Props {
 	title: string;
 	description: string;
-	searchType: string;
 	newButtonType: string;
 }
 
 export default function HeaderDashboard({
 	title,
 	description,
-	searchType,
 	newButtonType,
 }: Props) {
 	const searchParams = useSearchParams();
@@ -55,32 +53,18 @@ export default function HeaderDashboard({
 	useEffect(() => {
 		if (search !== "" && searchFocus !== false) {
 			const timer = setTimeout(() => {
-				switch (searchType) {
-					case "application":
-						alert("application: " + search);
-					case "company":
-						alert("company: " + search);
-					default:
-						alert("any: " + search);
-				}
+				alert("Search: " + search);
 			}, 3000); // 3 second
 			return () => clearTimeout(timer);
 		}
-	}, [searchType, search, searchFocus]);
+	}, [search, searchFocus]);
 
 	//* handle search submit
 	const handleSearchSubmit = (e: SubmitEvent<HTMLFormElement>) => {
 		e.preventDefault();
 
 		const formData = new FormData(e.currentTarget);
-		switch (searchType) {
-			case "application":
-				alert("application: " + formData.get("search"));
-			case "company":
-				alert("company: " + formData.get("search"));
-			default:
-				alert("any: " + formData.get("search"));
-		}
+		alert("Search: " + formData.get("search"));
 	};
 
 	const newButton = () => {
