@@ -41,7 +41,12 @@ export default function DashboardPage() {
 	];
 	return (
 		<>
-			<HeaderDashboard />
+			<HeaderDashboard
+				title="Dashboard"
+				description="Track your job applications and recruitment progress in one place."
+				searchType="any"
+				newButtonType="application"
+			/>
 			<div className="flex gap-5 mb-5">
 				<Suspense fallback={<LoadingDashboardSmallCard />}>
 					<DashboardSmallCard
