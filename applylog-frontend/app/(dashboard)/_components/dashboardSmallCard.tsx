@@ -50,6 +50,14 @@ interface Props {
 	stateIndicator: string;
 }
 
+//* DashboardSmallCard props
+//* type: props for choosing the type of application card component
+//* type: 0-4
+//* type: [Total Applications, In Progress, Interview, Accepted, Rejected]
+//* totalNumber: props for the total number from each type application
+//* totalPercentage: props for the total percentage number from each type application
+//* stateIndicator: props for indicate an upward trend or downward trend
+//* stateIndicator: [up, equal, down]
 export default function DashboardSmallCard({
 	type,
 	totalNumber,

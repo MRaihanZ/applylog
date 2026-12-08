@@ -108,7 +108,7 @@ export default function SearchFilter() {
 				type="button"
 				className="w-full py-1.5 mt-1 rounded-xl bg-linear-to-r from-(--custom-yellow-gradient) hover:from-(--custom-yellow-gradient)/80 to-(--custom-orange-gradient) hover:to-(--custom-orange-gradient)/80 cursor-pointer"
 			>
-				Confirm
+				Apply Filter
 			</button>
 		</div>
 	);

@@ -12,6 +12,11 @@ interface Props {
 	newButtonType: string;
 }
 
+//* HeaderDashboard props
+//* title: title about the page
+//* description: description about the page
+//* newButtonType: type of "new" button in header
+//* newButtonType: [application, company]
 export default function HeaderDashboard({
 	title,
 	description,
