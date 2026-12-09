@@ -9,6 +9,7 @@ import SearchFilter from "./searchFilter";
 interface Props {
 	title: string;
 	description: string;
+	showSearch: boolean;
 	newButtonType: string;
 }
 
@@ -20,6 +21,7 @@ interface Props {
 export default function HeaderDashboard({
 	title,
 	description,
+	showSearch,
 	newButtonType,
 }: Props) {
 	const searchParams = useSearchParams();
@@ -88,27 +90,30 @@ export default function HeaderDashboard({
 			</section>
 			<section className="flex gap-4 items-center">
 				<div className="relative flex flex-col" ref={popupRef}>
-					<div className="flex border-e border-(--custom-border) pe-4">
-						<form onSubmit={handleSearchSubmit} className="relative me-2">
-							<Search size={20} className="absolute z-10 top-2 left-3" />
-							<input
-								name="search"
-								type="text"
-								value={search}
-								onChange={(e) => setSearch(e.currentTarget.value)}
-								onFocus={() => setSearchFocus(!searchFocus)}
-								placeholder="Search application..."
-								className="border border-(--custom-border-glass) bg-(--custom-surface) rounded-xl py-1.5 ps-10 pe-3 w-xs"
-							/>
-						</form>
-						<button
-							type="button"
-							onClick={() => setSearchFilter(!searchFilter)}
-							className="border border-(--custom-border-glass) p-2 bg-(--custom-surface) rounded-xl cursor-pointer"
-						>
-							<SlidersHorizontal size={20} />
-						</button>
-					</div>
+					{showSearch && (
+						<div className="flex border-e border-(--custom-border) pe-4">
+							<form onSubmit={handleSearchSubmit} className="relative me-2">
+								<Search size={20} className="absolute z-10 top-2 left-3" />
+								<input
+									name="search"
+									type="text"
+									value={search}
+									onChange={(e) => setSearch(e.currentTarget.value)}
+									onFocus={() => setSearchFocus(!searchFocus)}
+									placeholder="Search application..."
+									className="border border-(--custom-border-glass) bg-(--custom-surface) rounded-xl py-1.5 ps-10 pe-3 w-xs"
+								/>
+							</form>
+							<button
+								type="button"
+								onClick={() => setSearchFilter(!searchFilter)}
+								className="border border-(--custom-border-glass) p-2 bg-(--custom-surface) rounded-xl cursor-pointer"
+							>
+								<SlidersHorizontal size={20} />
+							</button>
+						</div>
+					)}
+
 					{searchFilter && <SearchFilter />}
 				</div>
 				<button

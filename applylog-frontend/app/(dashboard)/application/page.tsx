@@ -34,6 +34,7 @@ export default function ApplicationPage() {
 				<HeaderDashboard
 					title="Applications"
 					description="Manage and track every step of your job search."
+					showSearch={false}
 					newButtonType="application"
 				/>
 			</Suspense>

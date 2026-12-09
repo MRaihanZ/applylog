@@ -46,6 +46,7 @@ export default function DashboardPage() {
 				<HeaderDashboard
 					title="Dashboard"
 					description="Track your job applications and recruitment progress in one place."
+					showSearch={true}
 					newButtonType="application"
 				/>
 			</Suspense>

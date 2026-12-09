@@ -33,7 +33,7 @@ const STATUS_INDEX: Record<number, React.ReactNode> = {
 
 export default function ApplicationTable() {
 	return (
-		<section className="w-full h-full px-7">
+		<section className="w-full h-full">
 			<table className="w-full h-full table-auto border-collapse">
 				<thead className="bg-(--custom-border-glass)/60">
 					<tr>
