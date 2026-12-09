@@ -42,7 +42,6 @@ export default function DashboardRecentApplication() {
 		"Accepted",
 		"Rejected",
 	];
-	console.log(statusApplication);
 
 	const handleStatusApplicationOption = (
 		e: React.ChangeEvent<HTMLSelectElement>,
