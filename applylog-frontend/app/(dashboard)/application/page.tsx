@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 
 import HeaderDashboard from "../_components/headerDashboard";
 import DashboardSmallCard from "../_components/dashboardSmallCard";
+import LoadingHeaderDashboard from "../_components/loadingHeaderDashboard";
 import LoadingDashboardSmallCard from "../_components/loadingDashboardSmallCard";
 
 export const metadata: Metadata = {
@@ -28,11 +29,13 @@ export default function ApplicationPage() {
 	};
 	return (
 		<>
-			<HeaderDashboard
-				title="Applications"
-				description="Manage and track every step of your job search."
-				newButtonType="application"
-			/>
+			<Suspense fallback={<LoadingHeaderDashboard />}>
+				<HeaderDashboard
+					title="Applications"
+					description="Manage and track every step of your job search."
+					newButtonType="application"
+				/>
+			</Suspense>
 			<div className="flex gap-5 mb-5">
 				<Suspense fallback={<LoadingDashboardSmallCard />}>
 					<DashboardSmallCard

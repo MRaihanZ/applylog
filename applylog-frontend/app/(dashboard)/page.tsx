@@ -8,6 +8,7 @@ import DashboardLineChart from "./_components/dashboardLineChart";
 import DashboardDoughnutChart from "./_components/dashboardDoughnutChart";
 import DashboardRecentApplication from "./_components/dashboardRecentApplications";
 import DashboardDeadline from "./_components/dashboardDeadline";
+import LoadingHeaderDashboard from "./_components/loadingHeaderDashboard";
 import LoadingDashboardSmallCard from "./_components/loadingDashboardSmallCard";
 import LoadingDashboardLineChart from "./_components/loadingDashboardLineChart";
 import LoadingDashboardDoughnutChart from "./_components/loadingDashboardDoughnutChart";
@@ -41,11 +42,13 @@ export default function DashboardPage() {
 	];
 	return (
 		<>
-			<HeaderDashboard
-				title="Dashboard"
-				description="Track your job applications and recruitment progress in one place."
-				newButtonType="application"
-			/>
+			<Suspense fallback={<LoadingHeaderDashboard />}>
+				<HeaderDashboard
+					title="Dashboard"
+					description="Track your job applications and recruitment progress in one place."
+					newButtonType="application"
+				/>
+			</Suspense>
 			<div className="flex gap-5 mb-5">
 				<Suspense fallback={<LoadingDashboardSmallCard />}>
 					<DashboardSmallCard
