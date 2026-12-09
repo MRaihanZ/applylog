@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 
 import HeaderDashboard from "../_components/headerDashboard";
 import DashboardSmallCard from "../_components/dashboardSmallCard";
+import ApplicationTable from "../_components/applicationTable";
 import LoadingHeaderDashboard from "../_components/loadingHeaderDashboard";
 import LoadingDashboardSmallCard from "../_components/loadingDashboardSmallCard";
 
@@ -77,6 +78,9 @@ export default function ApplicationPage() {
 						stateIndicator="down"
 					/>
 				</Suspense>
+			</div>
+			<div>
+				<ApplicationTable />
 			</div>
 		</>
 	);
