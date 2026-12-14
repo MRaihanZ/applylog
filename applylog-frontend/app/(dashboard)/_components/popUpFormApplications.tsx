@@ -30,13 +30,17 @@ const EMPLOYMENT_TYPES = [
 const CURRENCIES = ["IDR", "USD", "SGD", "EUR", "GBP", "AUD"];
 
 const APPLICATION_STATUSES = [
+	"Wishlist",
 	"Applied",
 	"Under Review",
-	"In Progress",
 	"Assessment",
 	"Interview",
-	"Accepted",
+	"Offer Received",
+	"Hired",
 	"Rejected",
+	"Withdrawn",
+	"Ghosted",
+	"Expired",
 ];
 
 const MAX_DESCRIPTION_LENGTH = 1000;
@@ -79,7 +83,7 @@ function FileUploadField({ label, file, onFileChange }: FileUploadFieldProps) {
 			<input
 				ref={inputRef}
 				type="file"
-				accept=".pdf,.doc,.docx"
+				accept=".pdf,.docx"
 				className="hidden"
 				onChange={handleChange}
 			/>
@@ -229,6 +233,7 @@ export default function PopUpFormApplications({
 									name="company"
 									type="text"
 									required
+									maxLength={255}
 									value={company}
 									onChange={(e) => setCompany(e.target.value)}
 									placeholder="Search or add a company"
@@ -256,6 +261,7 @@ export default function PopUpFormApplications({
 									name="jobTitle"
 									type="text"
 									required
+									maxLength={255}
 									value={jobTitle}
 									onChange={(e) => setJobTitle(e.target.value)}
 									placeholder="e.g., Frontend Developer"
@@ -316,6 +322,7 @@ export default function PopUpFormApplications({
 										id="location"
 										name="location"
 										type="text"
+										maxLength={255}
 										value={location}
 										onChange={(e) => setLocation(e.target.value)}
 										placeholder="e.g., Remote, Jakarta"
@@ -353,7 +360,8 @@ export default function PopUpFormApplications({
 						<div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
 							<div className="flex flex-col gap-1.5 sm:col-span-2">
 								<label className="text-xs font-medium text-(--custom-foreground)">
-									Salary Range
+									Salary Range{" "}
+									<span className="text-(--custom-orange-bright)">*</span>
 								</label>
 								<div className="flex items-center gap-2.5">
 									<div className="flex-1 rounded-xl border border-(--custom-border-glass) bg-(--custom-surface-secondary) px-3.5 py-1.5 focus-within:border-(--custom-border-focus)">
@@ -365,6 +373,7 @@ export default function PopUpFormApplications({
 											name="salaryMin"
 											type="text"
 											inputMode="numeric"
+											required
 											value={salaryMin}
 											onChange={(e) => setSalaryMin(e.target.value)}
 											placeholder="e.g., 10,000,000"
@@ -381,6 +390,7 @@ export default function PopUpFormApplications({
 											name="salaryMax"
 											type="text"
 											inputMode="numeric"
+											required
 											value={salaryMax}
 											onChange={(e) => setSalaryMax(e.target.value)}
 											placeholder="e.g., 20,000,000"
@@ -395,12 +405,14 @@ export default function PopUpFormApplications({
 									htmlFor="currency"
 									className="text-xs font-medium text-(--custom-foreground)"
 								>
-									Currency
+									Currency{" "}
+									<span className="text-(--custom-orange-bright)">*</span>
 								</label>
 								<div className="relative flex-1">
 									<select
 										id="currency"
 										name="currency"
+										required
 										value={currency}
 										onChange={(e) => setCurrency(e.target.value)}
 										className="h-full w-full appearance-none rounded-xl border border-(--custom-border-glass) bg-(--custom-surface-secondary) px-3.5 py-2.5 pr-9 text-sm text-(--custom-foreground) focus:border-(--custom-border-focus) focus:outline-none cursor-pointer"
