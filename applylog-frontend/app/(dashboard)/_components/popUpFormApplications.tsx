@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useRef, DragEvent, ChangeEvent, SubmitEvent } from "react";
 import {
 	BriefcaseBusiness,
 	X,
@@ -12,7 +13,6 @@ import {
 	Check,
 	FileText,
 } from "lucide-react";
-import { useRef, useState, ChangeEvent, DragEvent, SubmitEvent } from "react";
 
 interface PopUpFormApplicationsProps {
 	isOpen?: boolean;
@@ -44,46 +44,31 @@ const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
 
 interface FileUploadFieldProps {
 	label: string;
-	name: string;
+	file: File | null;
+	onFileChange: (file: File | null) => void;
 }
 
-function FileUploadField({ label, name }: FileUploadFieldProps) {
+function FileUploadField({ label, file, onFileChange }: FileUploadFieldProps) {
 	const [isDragging, setIsDragging] = useState<boolean>(false);
-	const [fileName, setFileName] = useState<string | null>(null);
 	const inputRef = useRef<HTMLInputElement>(null);
 
 	const validateAndSet = (selected?: File) => {
-		if (!selected) return false;
+		if (!selected) return;
 		if (selected.size > MAX_FILE_SIZE_BYTES) {
 			alert("File size exceeds 5 MB limit.");
-			return false;
+			return;
 		}
-		setFileName(selected.name);
-		return true;
+		onFileChange(selected);
 	};
 
 	const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-		if (!validateAndSet(e.target.files?.[0])) {
-			e.target.value = "";
-		}
+		validateAndSet(e.target.files?.[0]);
 	};
 
 	const handleDrop = (e: DragEvent<HTMLDivElement>) => {
 		e.preventDefault();
 		setIsDragging(false);
-		const droppedFile = e.dataTransfer.files?.[0];
-		if (validateAndSet(droppedFile) && inputRef.current && droppedFile) {
-			const dataTransfer = new DataTransfer();
-			dataTransfer.items.add(droppedFile);
-			inputRef.current.files = dataTransfer.files;
-		}
-	};
-
-	const handleRemove = () => {
-		setFileName(null);
-		if (inputRef.current) {
-			inputRef.current.value = "";
-		}
+		validateAndSet(e.dataTransfer.files?.[0]);
 	};
 
 	return (
@@ -93,7 +78,6 @@ function FileUploadField({ label, name }: FileUploadFieldProps) {
 			</label>
 			<input
 				ref={inputRef}
-				name={name}
 				type="file"
 				accept=".pdf,.doc,.docx"
 				className="hidden"
@@ -113,17 +97,17 @@ function FileUploadField({ label, name }: FileUploadFieldProps) {
 						: "border-(--custom-border) bg-(--custom-surface-secondary)/50 hover:border-(--custom-primary)/60"
 				}`}
 			>
-				{fileName ? (
+				{file ? (
 					<>
 						<FileText size={20} className="text-(--custom-primary)" />
 						<p className="max-w-full truncate text-xs font-medium text-(--custom-foreground)">
-							{fileName}
+							{file.name}
 						</p>
 						<button
 							type="button"
 							onClick={(e) => {
 								e.stopPropagation();
-								handleRemove();
+								onFileChange(null);
 							}}
 							className="text-[11px] text-(--custom-error) hover:underline cursor-pointer"
 						>
@@ -153,6 +137,22 @@ export default function PopUpFormApplications({
 	const [internalOpen, setInternalOpen] = useState<boolean>(true);
 	const visible = isOpen !== undefined ? isOpen : internalOpen;
 
+	const [company, setCompany] = useState<string>("");
+	const [jobTitle, setJobTitle] = useState<string>("");
+	const [employmentType, setEmploymentType] = useState<string>("Full-Time");
+	const [location, setLocation] = useState<string>("");
+	const [jobUrl, setJobUrl] = useState<string>("");
+	const [salaryMin, setSalaryMin] = useState<string>("");
+	const [salaryMax, setSalaryMax] = useState<string>("");
+	const [currency, setCurrency] = useState<string>("IDR");
+	const [status, setStatus] = useState<string>("Applied");
+	const [appliedDate, setAppliedDate] = useState<string>("2026-11-14");
+	const [deadline, setDeadline] = useState<string>("2026-11-30");
+	const [description, setDescription] = useState<string>("");
+
+	const [cvFile, setCvFile] = useState<File | null>(null);
+	const [resumeFile, setResumeFile] = useState<File | null>(null);
+
 	const handleClose = () => {
 		if (onClose) {
 			onClose();
@@ -163,16 +163,6 @@ export default function PopUpFormApplications({
 
 	const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
 		e.preventDefault();
-		const formData = new FormData(e.currentTarget);
-		const data = Object.fromEntries(formData.entries());
-		alert(
-			JSON.stringify(
-				data,
-				(_key, value) =>
-					value instanceof File ? value.name || "No file" : value,
-				2,
-			),
-		);
 		handleClose();
 	};
 
@@ -239,6 +229,8 @@ export default function PopUpFormApplications({
 									name="company"
 									type="text"
 									required
+									value={company}
+									onChange={(e) => setCompany(e.target.value)}
 									placeholder="Search or add a company"
 									className="w-full rounded-xl border border-(--custom-border-glass) bg-(--custom-surface-secondary) py-2.5 pl-10 pr-9 text-sm text-(--custom-foreground) placeholder:text-(--custom-foreground-disabled) focus:border-(--custom-border-focus) focus:outline-none"
 								/>
@@ -264,6 +256,8 @@ export default function PopUpFormApplications({
 									name="jobTitle"
 									type="text"
 									required
+									value={jobTitle}
+									onChange={(e) => setJobTitle(e.target.value)}
 									placeholder="e.g., Frontend Developer"
 									className="w-full rounded-xl border border-(--custom-border-glass) bg-(--custom-surface-secondary) px-3.5 py-2.5 text-sm text-(--custom-foreground) placeholder:text-(--custom-foreground-disabled) focus:border-(--custom-border-focus) focus:outline-none"
 								/>
@@ -282,7 +276,8 @@ export default function PopUpFormApplications({
 										id="employmentType"
 										name="employmentType"
 										required
-										defaultValue="Full-Time"
+										value={employmentType}
+										onChange={(e) => setEmploymentType(e.target.value)}
 										className="w-full appearance-none rounded-xl border border-(--custom-border-glass) bg-(--custom-surface-secondary) px-3.5 py-2.5 pr-9 text-sm text-(--custom-foreground) focus:border-(--custom-border-focus) focus:outline-none cursor-pointer"
 									>
 										{EMPLOYMENT_TYPES.map((type) => (
@@ -321,6 +316,8 @@ export default function PopUpFormApplications({
 										id="location"
 										name="location"
 										type="text"
+										value={location}
+										onChange={(e) => setLocation(e.target.value)}
 										placeholder="e.g., Remote, Jakarta"
 										className="w-full rounded-xl border border-(--custom-border-glass) bg-(--custom-surface-secondary) py-2.5 pl-10 pr-3.5 text-sm text-(--custom-foreground) placeholder:text-(--custom-foreground-disabled) focus:border-(--custom-border-focus) focus:outline-none"
 									/>
@@ -343,6 +340,8 @@ export default function PopUpFormApplications({
 										id="jobUrl"
 										name="jobUrl"
 										type="url"
+										value={jobUrl}
+										onChange={(e) => setJobUrl(e.target.value)}
 										placeholder="https://careers.company.com/..."
 										className="w-full rounded-xl border border-(--custom-border-glass) bg-(--custom-surface-secondary) py-2.5 pl-10 pr-3.5 text-sm text-(--custom-foreground) placeholder:text-(--custom-foreground-disabled) focus:border-(--custom-border-focus) focus:outline-none"
 									/>
@@ -366,6 +365,8 @@ export default function PopUpFormApplications({
 											name="salaryMin"
 											type="text"
 											inputMode="numeric"
+											value={salaryMin}
+											onChange={(e) => setSalaryMin(e.target.value)}
 											placeholder="e.g., 10,000,000"
 											className="w-full bg-transparent text-sm text-(--custom-foreground) placeholder:text-(--custom-foreground-disabled) focus:outline-none"
 										/>
@@ -380,6 +381,8 @@ export default function PopUpFormApplications({
 											name="salaryMax"
 											type="text"
 											inputMode="numeric"
+											value={salaryMax}
+											onChange={(e) => setSalaryMax(e.target.value)}
 											placeholder="e.g., 20,000,000"
 											className="w-full bg-transparent text-sm text-(--custom-foreground) placeholder:text-(--custom-foreground-disabled) focus:outline-none"
 										/>
@@ -398,7 +401,8 @@ export default function PopUpFormApplications({
 									<select
 										id="currency"
 										name="currency"
-										defaultValue="IDR"
+										value={currency}
+										onChange={(e) => setCurrency(e.target.value)}
 										className="h-full w-full appearance-none rounded-xl border border-(--custom-border-glass) bg-(--custom-surface-secondary) px-3.5 py-2.5 pr-9 text-sm text-(--custom-foreground) focus:border-(--custom-border-focus) focus:outline-none cursor-pointer"
 									>
 										{CURRENCIES.map((curr) => (
@@ -434,7 +438,8 @@ export default function PopUpFormApplications({
 										id="applicationStatus"
 										name="applicationStatus"
 										required
-										defaultValue="Applied"
+										value={status}
+										onChange={(e) => setStatus(e.target.value)}
 										className="w-full appearance-none rounded-xl border border-(--custom-border-glass) bg-(--custom-surface-secondary) px-3.5 py-2.5 pr-9 text-sm text-(--custom-foreground) focus:border-(--custom-border-focus) focus:outline-none cursor-pointer"
 									>
 										{APPLICATION_STATUSES.map((item) => (
@@ -472,7 +477,8 @@ export default function PopUpFormApplications({
 										name="appliedDate"
 										type="date"
 										required
-										defaultValue="2026-11-14"
+										value={appliedDate}
+										onChange={(e) => setAppliedDate(e.target.value)}
 										className="w-full rounded-xl border border-(--custom-border-glass) bg-(--custom-surface-secondary) py-2.5 pl-10 pr-3 text-sm text-(--custom-foreground) focus:border-(--custom-border-focus) focus:outline-none [&::-webkit-calendar-picker-indicator]:opacity-0 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:left-3 [&::-webkit-calendar-picker-indicator]:cursor-pointer"
 									/>
 								</div>
@@ -496,7 +502,8 @@ export default function PopUpFormApplications({
 										name="deadline"
 										type="date"
 										required
-										defaultValue="2026-11-30"
+										value={deadline}
+										onChange={(e) => setDeadline(e.target.value)}
 										className="w-full rounded-xl border border-(--custom-border-glass) bg-(--custom-surface-secondary) py-2.5 pl-10 pr-3 text-sm text-(--custom-foreground) focus:border-(--custom-border-focus) focus:outline-none [&::-webkit-calendar-picker-indicator]:opacity-0 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:left-3 [&::-webkit-calendar-picker-indicator]:cursor-pointer"
 									/>
 								</div>
@@ -517,19 +524,29 @@ export default function PopUpFormApplications({
 									name="description"
 									rows={3}
 									maxLength={MAX_DESCRIPTION_LENGTH}
+									value={description}
+									onChange={(e) => setDescription(e.target.value)}
 									placeholder="Add notes, job description, or other relevant information..."
 									className="w-full resize-none bg-transparent px-3.5 pt-2.5 pb-6 text-sm text-(--custom-foreground) placeholder:text-(--custom-foreground-disabled) focus:outline-none"
 								/>
 								<span className="pointer-events-none absolute right-3 bottom-2 text-[11px] text-(--custom-foreground-muted)">
-									Max {MAX_DESCRIPTION_LENGTH} chars
+									{description.length} / {MAX_DESCRIPTION_LENGTH}
 								</span>
 							</div>
 						</div>
 
 						{/* CV & Resume Upload */}
 						<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-							<FileUploadField label="CV" name="cv" />
-							<FileUploadField label="Resume" name="resume" />
+							<FileUploadField
+								label="CV"
+								file={cvFile}
+								onFileChange={setCvFile}
+							/>
+							<FileUploadField
+								label="Resume"
+								file={resumeFile}
+								onFileChange={setResumeFile}
+							/>
 						</div>
 					</div>
 
