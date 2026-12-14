@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@theme {
+:root {
 	/* Background */
 	--custom-background: #0c1116;
 	--custom-background-secondary: #111820;

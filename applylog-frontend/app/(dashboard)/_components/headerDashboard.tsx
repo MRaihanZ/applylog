@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Plus, Search, SlidersHorizontal } from "lucide-react";
 
 import SearchFilter from "./searchFilter";
+import PopUpFormApplications from "./popUpFormApplications";
 
 interface Props {
 	title: string;
@@ -29,6 +30,8 @@ export default function HeaderDashboard({
 	const [search, setSearch] = useState<string>("");
 	const [searchFocus, setSearchFocus] = useState<boolean>(false);
 	const [searchFilter, setSearchFilter] = useState<boolean>(false);
+	const [showApplicationPopup, setShowApplicationPopup] =
+		useState<boolean>(false);
 
 	// Reference to the popup container
 	const popupRef = useRef<HTMLDivElement>(null);
@@ -76,7 +79,7 @@ export default function HeaderDashboard({
 
 	const newButton = () => {
 		if (newButtonType === "application") {
-			alert("application pop up form");
+			setShowApplicationPopup(true);
 		} else {
 			alert("company pop up form");
 		}
@@ -125,6 +128,10 @@ export default function HeaderDashboard({
 					{newButtonType === "application" ? "New Application" : "New Company"}
 				</button>
 			</section>
+			<PopUpFormApplications
+				isOpen={showApplicationPopup}
+				onClose={() => setShowApplicationPopup(false)}
+			/>
 		</div>
 	);
 }
