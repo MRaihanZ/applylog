@@ -1,7 +1,8 @@
 "use client";
 
+import { useState, useEffect, SubmitEvent } from "react";
 import Link from "next/link";
-import { BuildingComplex, ArrowRight, Ellipsis } from "lucide-react";
+import { BuildingComplex, ArrowRight, Ellipsis, Search } from "lucide-react";
 
 const STATUS_INDEX: Record<number, React.ReactNode> = {
 	0: (
@@ -32,8 +33,72 @@ const STATUS_INDEX: Record<number, React.ReactNode> = {
 };
 
 export default function ApplicationTable() {
+	const [statusApplication, setStatusApplication] = useState<string>("");
+	const [search, setSearch] = useState<string>("");
+	const [searchFocus, setSearchFocus] = useState<boolean>(false);
+
+	const availableStatus: string[] = [
+		"Applied",
+		"In Progress",
+		"Interview",
+		"Accepted",
+		"Rejected",
+	];
+
+	const handleStatusApplicationOption = (
+		e: React.ChangeEvent<HTMLSelectElement>,
+	) => {
+		setStatusApplication(e.target.value);
+	};
+
+	useEffect(() => {
+		if (search !== "" && searchFocus !== false) {
+			const timer = setTimeout(() => {
+				alert("Search: " + search);
+			}, 3000); // 3 second
+			return () => clearTimeout(timer);
+		}
+	}, [search, searchFocus]);
+
+	//* handle search submit
+	const handleSearchSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+		e.preventDefault();
+
+		const formData = new FormData(e.currentTarget);
+		alert("Search: " + formData.get("search"));
+	};
 	return (
 		<section className="w-full h-full">
+			<div className="flex gap-3 items-center mb-5 pt-5 border-t border-t-(--custom-border-glass)">
+				<form onSubmit={handleSearchSubmit} className="relative">
+					<Search size={20} className="absolute z-10 top-2.5 left-3" />
+					<input
+						name="search"
+						type="text"
+						value={search}
+						onChange={(e) => setSearch(e.currentTarget.value)}
+						onFocus={() => setSearchFocus(!searchFocus)}
+						placeholder="Search application..."
+						className="border border-(--custom-border-glass) bg-(--custom-surface) rounded-xl py-1.5 ps-10 pe-3 w-56"
+					/>
+				</form>
+				<select
+					name="statusApplication"
+					id="statusApplication"
+					value={statusApplication}
+					onChange={handleStatusApplicationOption}
+					className="px-3 py-2 rounded-lg border border-(--custom-border-glass) text-sm"
+				>
+					<option value="default" className="bg-(--custom-border)">
+						Status
+					</option>
+					{availableStatus.map((stats, i) => (
+						<option key={i} value={stats} className="bg-(--custom-border)">
+							{stats}
+						</option>
+					))}
+				</select>
+			</div>
 			<table className="w-full h-full table-auto border-collapse">
 				<thead className="bg-(--custom-border-glass)/60">
 					<tr>
@@ -84,25 +149,31 @@ export default function ApplicationTable() {
 							<td>Frontend Developer</td>
 							<td>Full Time</td>
 							<td>
-								<Link
-									href="/cv"
+								<a
+									href="https://example.com/"
+									target="_blank"
+									rel="noopener noreferrer"
 									className="flex items-center gap-2 underline underline-offset-4 hover:underline-offset-8 py-2"
 								>
 									Go To Page
 									<ArrowRight size={20} />
-								</Link>
+								</a>
 							</td>
 							<td>Rp5.000.000 - Rp6.500.000</td>
 							<td>
 								<Link
 									href="/cv"
+									target="_blank"
+									rel="noopener noreferrer"
 									className="text-center underline underline-offset-4 hover:underline-offset-8 py-2"
 								>
 									CV
 								</Link>
 								<span className="mx-2">|</span>
 								<Link
-									href="/cv"
+									href="/resume"
+									target="_blank"
+									rel="noopener noreferrer"
 									className="text-center underline underline-offset-4 hover:underline-offset-8 py-2"
 								>
 									Resume
