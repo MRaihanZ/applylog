@@ -31,10 +31,10 @@ const FILTER_TABS: {
 	label: string;
 	icon: React.ReactNode;
 }[] = [
-	{ id: "all", label: "All Companies", icon: <Building2 size={16} /> },
-	{ id: "target", label: "Target", icon: <Target size={16} /> },
-	{ id: "applied", label: "Applied", icon: <BriefcaseBusiness size={16} /> },
-	{ id: "wishlist", label: "Wishlist", icon: <Heart size={16} /> },
+	{ id: "all", label: "All Companies", icon: <Building2 size={18} /> },
+	{ id: "target", label: "Target", icon: <Target size={18} /> },
+	{ id: "applied", label: "Applied", icon: <BriefcaseBusiness size={18} /> },
+	{ id: "wishlist", label: "Wishlist", icon: <Heart size={18} /> },
 ];
 
 const SAMPLE_COMPANIES: CompanyRow[] = [
@@ -42,8 +42,7 @@ const SAMPLE_COMPANIES: CompanyRow[] = [
 		name: "Google",
 		website: "https://google.com",
 		industry: "Technology",
-		industryStyle:
-			"bg-[#42a5f5]/20 text-[#42a5f5] border border-[#42a5f5]/40",
+		industryStyle: "bg-[#42a5f5]/20 text-[#42a5f5] border border-[#42a5f5]/40",
 		location: "Jakarta, ID",
 		applications: 3,
 		lastApplied: "Nov 14, 2026",
@@ -52,8 +51,7 @@ const SAMPLE_COMPANIES: CompanyRow[] = [
 		name: "Microsoft",
 		website: "https://microsoft.com",
 		industry: "Technology",
-		industryStyle:
-			"bg-[#42a5f5]/20 text-[#42a5f5] border border-[#42a5f5]/40",
+		industryStyle: "bg-[#42a5f5]/20 text-[#42a5f5] border border-[#42a5f5]/40",
 		location: "Remote",
 		applications: 2,
 		lastApplied: "Nov 10, 2026",
@@ -62,8 +60,7 @@ const SAMPLE_COMPANIES: CompanyRow[] = [
 		name: "Tokopedia",
 		website: "https://tokopedia.com",
 		industry: "E-Commerce",
-		industryStyle:
-			"bg-[#35b779]/20 text-[#35b779] border border-[#35b779]/40",
+		industryStyle: "bg-[#35b779]/20 text-[#35b779] border border-[#35b779]/40",
 		location: "Jakarta, ID",
 		applications: 4,
 		lastApplied: "Nov 05, 2026",
@@ -72,8 +69,7 @@ const SAMPLE_COMPANIES: CompanyRow[] = [
 		name: "Shopee",
 		website: "https://shopee.co.id",
 		industry: "E-Commerce",
-		industryStyle:
-			"bg-[#35b779]/20 text-[#35b779] border border-[#35b779]/40",
+		industryStyle: "bg-[#35b779]/20 text-[#35b779] border border-[#35b779]/40",
 		location: "Jakarta, ID",
 		applications: 3,
 		lastApplied: "Nov 01, 2026",
@@ -82,8 +78,52 @@ const SAMPLE_COMPANIES: CompanyRow[] = [
 		name: "Traveloka",
 		website: "https://traveloka.com",
 		industry: "Travel / Tech",
-		industryStyle:
-			"bg-[#a855f7]/20 text-[#c084fc] border border-[#a855f7]/40",
+		industryStyle: "bg-[#a855f7]/20 text-[#c084fc] border border-[#a855f7]/40",
+		location: "Remote",
+		applications: 2,
+		lastApplied: "Oct 28, 2026",
+	},
+	{
+		name: "Tokopedia",
+		website: "https://tokopedia.com",
+		industry: "E-Commerce",
+		industryStyle: "bg-[#35b779]/20 text-[#35b779] border border-[#35b779]/40",
+		location: "Jakarta, ID",
+		applications: 4,
+		lastApplied: "Nov 05, 2026",
+	},
+	{
+		name: "Shopee",
+		website: "https://shopee.co.id",
+		industry: "E-Commerce",
+		industryStyle: "bg-[#35b779]/20 text-[#35b779] border border-[#35b779]/40",
+		location: "Jakarta, ID",
+		applications: 3,
+		lastApplied: "Nov 01, 2026",
+	},
+	{
+		name: "Traveloka",
+		website: "https://traveloka.com",
+		industry: "Travel / Tech",
+		industryStyle: "bg-[#a855f7]/20 text-[#c084fc] border border-[#a855f7]/40",
+		location: "Remote",
+		applications: 2,
+		lastApplied: "Oct 28, 2026",
+	},
+	{
+		name: "Shopee",
+		website: "https://shopee.co.id",
+		industry: "E-Commerce",
+		industryStyle: "bg-[#35b779]/20 text-[#35b779] border border-[#35b779]/40",
+		location: "Jakarta, ID",
+		applications: 3,
+		lastApplied: "Nov 01, 2026",
+	},
+	{
+		name: "Traveloka",
+		website: "https://traveloka.com",
+		industry: "Travel / Tech",
+		industryStyle: "bg-[#a855f7]/20 text-[#c084fc] border border-[#a855f7]/40",
 		location: "Remote",
 		applications: 2,
 		lastApplied: "Oct 28, 2026",
@@ -95,11 +135,29 @@ export default function CompanyTable() {
 	const [industryFilter, setIndustryFilter] = useState<string>("all");
 	const [locationFilter, setLocationFilter] = useState<string>("all");
 
+	const activeCompanyFilterBorder =
+		activeTab === "all"
+			? 0.5
+			: activeTab === "target"
+				? 141.5
+				: activeTab === "applied"
+					? 230
+					: 327.5;
+
+	const activeCompanyFilterWidth =
+		activeTab === "all"
+			? "w-33"
+			: activeTab === "target"
+				? "w-20"
+				: activeTab === "applied"
+					? "w-22"
+					: "w-22";
+
 	return (
-		<section className="w-full h-full">
+		<section className="w-full h-full mb-5">
 			{/* Filter Bar */}
-			<div className="flex flex-wrap items-center justify-between gap-4 mb-5 pt-5 border-t border-t-(--custom-border-glass)">
-				<div className="flex items-center gap-6 border-b border-b-(--custom-border-glass)">
+			<div className="relative flex flex-wrap items-center justify-between gap-4 mb-5 py-5 px-3 rounded-xl border border-(--custom-border-glass)">
+				<div className="flex items-center gap-6 px-3">
 					{FILTER_TABS.map((tab) => {
 						const isActive = activeTab === tab.id;
 						return (
@@ -107,10 +165,10 @@ export default function CompanyTable() {
 								key={tab.id}
 								type="button"
 								onClick={() => setActiveTab(tab.id)}
-								className={`flex items-center gap-2 pb-3 text-sm font-medium transition-colors cursor-pointer -mb-px border-b-2 ${
+								className={`flex items-center gap-2 text-sm font-medium transition-colors cursor-pointer -mb-px ${
 									isActive
-										? "border-(--custom-primary) text-(--custom-foreground)"
-										: "border-transparent text-(--custom-foreground-muted) hover:text-(--custom-foreground)"
+										? "text-(--custom-foreground)"
+										: "text-(--custom-foreground-muted) hover:text-(--custom-foreground)"
 								}`}
 							>
 								{tab.icon}
@@ -119,6 +177,13 @@ export default function CompanyTable() {
 						);
 					})}
 				</div>
+				{/* active link background */}
+				<div
+					className={`absolute left-4 bottom-4 h-0.5 rounded-xl transition-transform duration-300 ease-in-out bg-(--custom-primary) ${activeCompanyFilterWidth}`}
+					style={{
+						transform: `translatex(${activeCompanyFilterBorder}px)`,
+					}}
+				/>
 
 				<div className="flex items-center gap-3">
 					<select
@@ -252,15 +317,15 @@ export default function CompanyTable() {
 			</table>
 
 			{/* Static Pagination */}
-			<div className="flex items-center justify-between mt-5">
+			<div className="flex items-center justify-between mt-7">
 				<p className="text-xs text-(--custom-foreground-muted)">
-					Showing 1–5 of 32 companies
+					Showing 1-10 of 32 companies
 				</p>
 				<div className="flex items-center gap-2">
 					<button
 						type="button"
 						aria-label="Previous page"
-						className="flex h-8 w-8 items-center justify-center rounded-lg border border-(--custom-border-glass) bg-(--custom-surface) text-(--custom-foreground-muted) hover:bg-(--custom-surface-hover) cursor-pointer"
+						className="flex h-8 w-8 items-center justify-center rounded-lg border border-(--custom-border-glass) text-(--custom-foreground) cursor-pointer"
 					>
 						<ArrowLeft size={15} />
 					</button>
@@ -272,20 +337,20 @@ export default function CompanyTable() {
 					</button>
 					<button
 						type="button"
-						className="flex h-8 w-8 items-center justify-center rounded-lg border border-(--custom-border-glass) bg-(--custom-surface) text-xs font-medium text-(--custom-foreground-secondary) hover:bg-(--custom-surface-hover) cursor-pointer"
+						className="flex h-8 w-8 items-center justify-center rounded-lg hover:border hover:border-(--custom-border-glass) text-xs font-medium text-(--custom-foreground-secondary) cursor-pointer"
 					>
 						2
 					</button>
 					<button
 						type="button"
-						className="flex h-8 w-8 items-center justify-center rounded-lg border border-(--custom-border-glass) bg-(--custom-surface) text-xs font-medium text-(--custom-foreground-secondary) hover:bg-(--custom-surface-hover) cursor-pointer"
+						className="flex h-8 w-8 items-center justify-center rounded-lg hover:border hover:border-(--custom-border-glass) text-xs font-medium text-(--custom-foreground-secondary) cursor-pointer"
 					>
 						3
 					</button>
 					<button
 						type="button"
 						aria-label="Next page"
-						className="flex h-8 w-8 items-center justify-center rounded-lg border border-(--custom-border-glass) bg-(--custom-surface) text-(--custom-foreground-muted) hover:bg-(--custom-surface-hover) cursor-pointer"
+						className="flex h-8 w-8 items-center justify-center rounded-lg border border-(--custom-border-glass) text-(--custom-foreground) cursor-pointer"
 					>
 						<ArrowRight size={15} />
 					</button>
